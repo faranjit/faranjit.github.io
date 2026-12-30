@@ -45,3 +45,9 @@ There are two optional fields for posts that were published somewhere else:
 - `originalUrl`: the full text is here, and search engines are told that the other site has the original.
 
 To move an article here, replace `externalUrl` with `originalUrl` and paste the text below the `---`.
+
+## License
+
+The code is under the MIT license. The posts and images in `src/content/` are not. Please don't republish them without asking me.
+
+If you use this code for your own site, change everything in `src/site.ts`, including the `goatcounter` code.

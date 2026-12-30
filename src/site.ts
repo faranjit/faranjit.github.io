@@ -1,6 +1,7 @@
 export const site = {
   url: 'https://bulentturkmen.com',
   name: 'Bülent Türkmen',
+  goatcounter: 'bulentturkmen',
   intro:
     "I'm a software engineer. I write about software, and sometimes about everything else.",
   about:

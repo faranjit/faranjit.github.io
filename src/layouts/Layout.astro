@@ -48,5 +48,8 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
       </nav>
     </header>
     <main><slot /></main>
+    {import.meta.env.PROD && site.goatcounter && (
+      <script is:inline async src="https://gc.zgo.at/count.js" data-goatcounter={`https://${site.goatcounter}.goatcounter.com/count`}></script>
+    )}
   </body>
 </html>
