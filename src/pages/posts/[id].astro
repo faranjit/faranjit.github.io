@@ -21,7 +21,7 @@ const { title, summary, date, topic, originalUrl } = post.data;
 const { Content } = await render(post);
 ---
 
-<Layout title={title} description={summary} canonical={originalUrl}>
+<Layout title={title} description={summary} canonical={originalUrl} image={post.id}>
   <article class="post">
     <p class="meta muted">
       <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
