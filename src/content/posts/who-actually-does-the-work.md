@@ -113,6 +113,16 @@ answer = call_model(prompt)
 
 It's like an open-book exam. The student didn't get smarter, but now the right page is on the desk. The model didn't learn your docs either, and the next request starts from zero again. This also means that if the search finds the wrong page, the answer will probably be wrong too.
 
+## Why does it matter?
+
+Because when something goes wrong, you know where to look:
+
+- It forgot what you said: that's the context. Start a new chat or write it in a notes file.
+- It can't see your Jira ticket: it needs a tool, not a better model.
+- It gives wrong answers about your docs: check what the search found first.
+- It ran a command you didn't want: that's the harness and its permissions.
+- It had everything it needed and still got it wrong: now try another model.
+
 ## Things people mix up
 
 | People say | What is actually true |
