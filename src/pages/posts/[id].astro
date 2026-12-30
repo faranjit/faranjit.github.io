@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { topics } from '../../site';
+import { formatDate, getPosts, postUrl, readingTime, type Post } from '../../posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts
+    .map((post, i) => ({ params: { id: post.id }, props: { post, next: posts[i + 1] } }))
+    .filter(({ props }) => !props.post.data.externalUrl);
+}
+
+interface Props {
+  post: Post;
+  next?: Post;
+}
+
+const { post, next } = Astro.props;
+const { title, summary, date, topic, originalUrl } = post.data;
+const { Content } = await render(post);
+---
+
+<Layout title={title} description={summary} canonical={originalUrl}>
+  <article class="post">
+    <p class="meta muted">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <span>{readingTime(post)} min read</span>
+      <span class="tag" style={`--topic: ${topics[topic].color}`}>{topics[topic].label}</span>
+    </p>
+    <h1>{title}</h1>
+    {
+      originalUrl && (
+        <p class="muted">
+          First published on <a href={originalUrl}>{new URL(originalUrl).hostname}</a>.
+        </p>
+      )
+    }
+    <div class="body"><Content /></div>
+    {
+      next && (
+        <p class="next">
+          <span class="muted">Read next</span>
+          <a href={postUrl(next)}>{next.data.title}</a>
+        </p>
+      )
+    }
+  </article>
+</Layout>
