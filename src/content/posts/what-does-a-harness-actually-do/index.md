@@ -1,7 +1,7 @@
 ---
 title: What does a harness actually do?
 summary: I gave the same small bug to the same model three times. A few invisible spaces and a few lines in my harness changed the story every time.
-date: 2027-01-31
+date: 2027-01-01
 topic: ai
 draft: true
 ---
