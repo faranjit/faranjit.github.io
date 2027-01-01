@@ -136,3 +136,5 @@ Because when something goes wrong, you know where to look:
 | "Reasoning models work differently inside" | They still write tokens one by one. They are trained to write their thinking first. |
 
 If you remember one thing: the model only writes text. Everything that really happens on your computer is done by the harness.
+
+In the next post, I built a tiny harness and broke it to see what happens: [What does a harness actually do?](/posts/what-does-a-harness-actually-do/)
