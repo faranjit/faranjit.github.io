@@ -3,7 +3,6 @@ title: What does a harness actually do?
 summary: Same model, same failing login test, three runs in a tiny Python harness, and how real harnesses handle the problems I found.
 date: 2027-01-01
 topic: ai
-draft: true
 ---
 
 One of my friends read my [previous post](/posts/who-actually-does-the-work/) and gave me honest feedback. It is good for beginners, but if you already know the basics, it doesn't tell you much. What problem does a harness actually solve?
